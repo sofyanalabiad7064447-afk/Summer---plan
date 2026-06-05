@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الصيف — طالب هندسة عمارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #ffffff0f;
+    --accent1: #c8a96e;
+    --accent2: #7eb8c9;
+    --accent3: #9d7eb8;
+    --accent4: #7eb88a;
+    --text: #e8e4dc;
+    --muted: #7a7870;
+    --month1: #c8a96e22;
+    --month2: #7eb8c922;
+    --month3: #9d7eb822;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,169,110,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 50px 30px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '◈';
+    position: absolute;
+    font-size: 300px;
+    color: rgba(200,169,110,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--accent1), var(--text), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 50px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent1);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Month sections */
+  .month {
+    margin-bottom: 50px;
+  }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 18px 24px;
+    border-radius: 4px;
+    border: 1px solid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .month-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+  }
+
+  .m1 .month-header { border-color: #c8a96e55; background: var(--month1); }
+  .m2 .month-header { border-color: #7eb8c955; background: var(--month2); }
+  .m3 .month-header { border-color: #9d7eb855; background: var(--month3); }
+
+  .month-num {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.2;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .m1 .month-num { color: var(--accent1); }
+  .m2 .month-num { color: var(--accent2); }
+  .m3 .month-num { color: var(--accent3); }
+
+  .month-info h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .m1 .month-info h2 { color: var(--accent1); }
+  .m2 .month-info h2 { color: var(--accent2); }
+  .m3 .month-info h2 { color: var(--accent3); }
+
+  .month-info p {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Weeks grid */
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .week-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .m1 .week-card:hover { border-color: #c8a96e44; }
+  .m2 .week-card:hover { border-color: #7eb8c944; }
+  .m3 .week-card:hover { border-color: #9d7eb844; }
+
+  .week-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .week-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+  }
+
+  .m1 .week-badge { background: #c8a96e22; color: var(--accent1); border: 1px solid #c8a96e44; }
+  .m2 .week-badge { background: #7eb8c922; color: var(--accent2); border: 1px solid #7eb8c944; }
+  .m3 .week-badge { background: #9d7eb822; color: var(--accent3); border: 1px solid #9d7eb844; }
+
+  .week-body { padding: 16px 18px; }
+
+  .week-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .tasks { list-style: none; }
+
+  .tasks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: #c8c4bc;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .tasks li:last-child { border-bottom: none; }
+
+  .tasks li::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 10px;
+  }
+
+  .m1 .tasks li::before { color: var(--accent1); }
+  .m2 .tasks li::before { color: var(--accent2); }
+  .m3 .tasks li::before { color: var(--accent3); }
+
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+
+  .tag-software { background: #7eb8c915; color: var(--accent2); border: 1px solid #7eb8c933; }
+  .tag-theory { background: #9d7eb815; color: var(--accent3); border: 1px solid #9d7eb833; }
+  .tag-design { background: #c8a96e15; color: var(--accent1); border: 1px solid #c8a96e33; }
+  .tag-project { background: #7eb88a15; color: var(--accent4); border: 1px solid #7eb88a33; }
+
+  /* Daily routine */
+  .daily {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--accent1);
+    font-family: 'Tajawal', sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent1);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 90px 1px 1fr;
+    gap: 0 20px;
+    align-items: stretch;
+  }
+
+  .tl-time {
+    text-align: left;
+    padding: 12px 0;
+    font-size: 12px;
+    color: var(--accent1);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .tl-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent1);
+    flex-shrink: 0;
+    margin-top: 16px;
+  }
+
+  .tl-connector {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+  }
+
+  .tl-item:last-child .tl-connector { display: none; }
+
+  .tl-content {
+    padding: 10px 0 20px;
+  }
+
+  .tl-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .tl-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Resources */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .res-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .res-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .res-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--accent1);
+  }
+
+  .res-list {
+    list-style: none;
+  }
+
+  .res-list li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 0;
+    font-family: 'Tajawal', sans-serif;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .res-list li:last-child { border: none; }
+
+  .lang {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* Footer tip */
+  .tip {
+    background: linear-gradient(135deg, #c8a96e0a, #7eb8c90a);
+    border: 1px solid #c8a96e33;
+    border-radius: 4px;
+    padding: 24px 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 28px; flex-shrink: 0; }
+
+  .tip-text h3 {
+    font-size: 15px;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+
+  .tip-text p {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* Checkbox interaction */
+  .tasks li {
+    cursor: pointer;
+    transition: opacity 0.2s;
+    user-select: none;
+  }
+
+  .tasks li.done {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+
+  .tasks li.done::before { content: '✓'; }
+
+  @media (max-width: 650px) {
+    .weeks { grid-template-columns: 1fr; }
+    .resources { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .tl-time { font-size: 10px; }
+  }
+
+  /* Animate in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .month { animation: fadeUp 0.5s ease both; }
+  .m1 { animation-delay: 0.1s; }
+  .m2 { animation-delay: 0.2s; }
+  .m3 { animation-delay: 0.3s; }
+
+  /* ===== CHANNELS SECTION ===== */
+  .channels-section { margin-bottom: 50px; }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .ch-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .ch-card:hover { transform: translateY(-2px); border-color: #c8a96e33; }
+
+  .ch-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ch-icon { font-size: 18px; }
+  .ch-program { font-size: 13px; font-weight: 700; color: var(--accent1); }
+  .ch-body { padding: 14px 18px; }
+
+  .ch-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ch-item:last-child { border: none; }
+  .ch-info { flex: 1; }
+
+  .ch-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .ch-desc { font-size: 11px; color: var(--muted); font-family: 'Tajawal', sans-serif; line-height: 1.5; }
+
+  .ch-lang {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .lang-ar { background: #c8a96e15; color: var(--accent1); border-color: #c8a96e44; }
+  .lang-en { background: #7eb8c915; color: var(--accent2); border-color: #7eb8c944; }
+
+  .ch-link { display: block; font-size: 10px; color: var(--accent2); font-family: 'Tajawal', sans-serif; margin-top: 3px; opacity: 0.7; direction: ltr; text-align: right; }
+
+  /* ===== BOOKS & REFERENCES SECTION ===== */
+  .refs-section { margin-bottom: 50px; }
+
+  .refs-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--accent1);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1.8;
+  }
+
+  .book-grid { display: flex; flex-direction: column; gap: 16px; }
+
+  .book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .book-card:hover { border-color: #c8a96e33; }
+
+  .book-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .book-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent1);
+    opacity: 0.25;
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  .book-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; direction: ltr; text-align: right; }
+  .book-subtitle { font-size: 12px; color: var(--muted); font-family: 'Tajawal', sans-serif; }
+  .book-toggle { color: var(--accent1); font-size: 18px; transition: transform 0.3s; }
+  .book-card.open .book-toggle { transform: rotate(180deg); }
+
+  .book-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .book-card.open .book-body { display: block; }
+
+  .book-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .book-badge { font-size: 10px; padding: 3px 10px; border-radius: 3px; font-family: 'Tajawal', sans-serif; font-weight: 600; }
+  .badge-priority { background: #c8a96e20; color: var(--accent1); border: 1px solid #c8a96e44; }
+  .badge-type { background: #7eb8c920; color: var(--accent2); border: 1px solid #7eb8c944; }
+  .badge-lang { background: #9d7eb820; color: var(--accent3); border: 1px solid #9d7eb844; }
+  .badge-free { background: #7eb88a20; color: var(--accent4); border: 1px solid #7eb88a44; }
+
+  .book-desc { font-size: 13px; color: #c8c4bc; font-family: 'Tajawal', sans-serif; line-height: 1.8; margin-bottom: 16px; }
+
+  .book-where {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .book-where-title { font-size: 10px; letter-spacing: 2px; color: var(--accent1); margin-bottom: 10px; font-family: 'Tajawal', sans-serif; text-transform: uppercase; }
+
+  .where-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .where-item:last-child { border: none; }
+  .where-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); flex-shrink: 0; }
+  .where-url { color: var(--accent2); direction: ltr; font-size: 11px; opacity: 0.8; }
+  .where-note { color: var(--muted); font-size: 11px; margin-right: auto; }
+
+  @media (max-width: 750px) {
+    .channels-grid { grid-template-columns: 1fr; }
+    .book-header { grid-template-columns: auto 1fr auto; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <p class="eyebrow">خطة تطوير ذات — صيف 2025</p>
+    <h1>جدول الصيف المعماري</h1>
+    <p class="subtitle">12 أسبوع · 3 مراحل · من المبتدئ إلى المحترف</p>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">أسبوع</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">برامج</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">مشاريع تطبيقية</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">إمكانيات</div>
+    </div>
+  </div>
+
+  <!-- Month 1 -->
+  <div class="month m1">
+    <div class="month-header">
+      <div class="month-num">01</div>
+      <div class="month-info">
+        <h2>الشهر الأول — الأساس</h2>
+        <p>SketchUp المتقدم + مدخل Revit + أساسيات Photoshop</p>
+      </div>
+    </div>
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 01</span>
+          <span class="week-badge">SketchUp</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">إتقان SketchUp — Groups & Components</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> Groups vs Components بالتفصيل</li>
+            <li><span class="tag tag-software">برنامج</span> Scenes والتنقل بين المناظر</li>
+            <li><span class="tag tag-software">برنامج</span> Layers وتنظيم الملف</li>
+            <li><span class="tag tag-project">تطبيق</span> نمذج غرفة معيشة كاملة</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 02</span>
+          <span class="week-badge">SketchUp</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">SketchUp — مشروع كامل + تصدير</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> نمذجة فيلا أو شقة بسيطة</li>
+            <li><span class="tag tag-software">برنامج</span> تصدير للـ AutoCAD والـ PDF</li>
+            <li><span class="tag tag-design">تصميم</span> تطبيق مواد وألوان</li>
+            <li><span class="tag tag-project">✓ تسليم</span> مشروع SketchUp أول</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 03</span>
+          <span class="week-badge">Revit</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Revit — البداية الصحيحة</div>
+          <ul class="tasks">
+            <li><span class="tag tag-theory">نظري</span> ما هو BIM وليش مهم؟</li>
+            <li><span class="tag tag-software">برنامج</span> تحميل Autodesk Education</li>
+            <li><span class="tag tag-software">برنامج</span> واجهة Revit والمصطلحات</li>
+            <li><span class="tag tag-software">برنامج</span> إنشاء مشروع جديد — Levels</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 04</span>
+          <span class="week-badge">Revit</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Revit — الجدران والفتحات</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> رسم الجدران (Walls) بأنواعها</li>
+            <li><span class="tag tag-software">برنامج</span> إضافة أبواب ونوافذ</li>
+            <li><span class="tag tag-software">برنامج</span> الأسقف (Floors & Ceilings)</li>
+            <li><span class="tag tag-theory">قراءة</span> Neufert — فصل المساكن</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Month 2 -->
+  <div class="month m2">
+    <div class="month-header">
+      <div class="month-num">02</div>
+      <div class="month-info">
+        <h2>الشهر الثاني — التعمق</h2>
+        <p>Revit متقدم + Lumion/Enscape + Photoshop المعماري</p>
+      </div>
+    </div>
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 05</span>
+          <span class="week-badge">Revit</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Revit — الأسطح والسلالم</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> إنشاء الأسطح (Roofs)</li>
+            <li><span class="tag tag-software">برنامج</span> السلالم والدرابزين</li>
+            <li><span class="tag tag-software">برنامج</span> Sections والـ Elevations</li>
+            <li><span class="tag tag-design">تصميم</span> استكمال مشروع المنزل</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 06</span>
+          <span class="week-badge">Revit</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Revit — Sheets والتوثيق</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> إنشاء Sheets وتنسيق اللوحات</li>
+            <li><span class="tag tag-software">برنامج</span> Schedules والكميات</li>
+            <li><span class="tag tag-software">برنامج</span> التعليقات والأبعاد (Annotations)</li>
+            <li><span class="tag tag-project">✓ تسليم</span> مجموعة لوحات كاملة من Revit</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 07</span>
+          <span class="week-badge">Lumion</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Lumion — أساسيات الـ Render</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> استيراد ملف Revit لـ Lumion</li>
+            <li><span class="tag tag-software">برنامج</span> إضافة مواد وأشجار وإضاءة</li>
+            <li><span class="tag tag-software">برنامج</span> إعدادات الكاميرا</li>
+            <li><span class="tag tag-design">تصميم</span> Render خارجي للمشروع</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 08</span>
+          <span class="week-badge">Photoshop</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Photoshop — التعديل المعماري</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> Layers وأنواع الـ Blend Modes</li>
+            <li><span class="tag tag-software">برنامج</span> تحسين الـ Render بعد تصديره</li>
+            <li><span class="tag tag-software">برنامج</span> إضافة أشخاص وعناصر حياة</li>
+            <li><span class="tag tag-theory">قراءة</span> Neufert — الفراغات العامة</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Month 3 -->
+  <div class="month m3">
+    <div class="month-header">
+      <div class="month-num">03</div>
+      <div class="month-info">
+        <h2>الشهر الثالث — الاحتراف</h2>
+        <p>InDesign + البورتفوليو + مراجع الكودات</p>
+      </div>
+    </div>
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 09</span>
+          <span class="week-badge">Illustrator</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">Illustrator — الرسوم التوضيحية</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> أساسيات Illustrator للمعماريين</li>
+            <li><span class="tag tag-design">تصميم</span> رسم Diagrams معمارية</li>
+            <li><span class="tag tag-design">تصميم</span> مخططات الفراغ والحركة</li>
+            <li><span class="tag tag-theory">قراءة</span> RIBA Plan of Work (ملخص)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 10</span>
+          <span class="week-badge">InDesign</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">InDesign — تصميم البوسترات</div>
+          <ul class="tasks">
+            <li><span class="tag tag-software">برنامج</span> أساسيات InDesign — Grid وـ Margins</li>
+            <li><span class="tag tag-design">تصميم</span> تصميم بوستر مشروع واحد</li>
+            <li><span class="tag tag-design">تصميم</span> Typography المعمارية</li>
+            <li><span class="tag tag-theory">قراءة</span> Neufert — المرافق العامة</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 11</span>
+          <span class="week-badge">Portfolio</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">بناء البورتفوليو الأول</div>
+          <ul class="tasks">
+            <li><span class="tag tag-design">تصميم</span> تصميم Template موحد للبورتفوليو</li>
+            <li><span class="tag tag-design">تصميم</span> تنسيق جميع أعمال الجامعة</li>
+            <li><span class="tag tag-design">تصميم</span> إضافة مشاريع الصيف</li>
+            <li><span class="tag tag-project">✓ تسليم</span> PDF نهائي للبورتفوليو</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-label">الأسبوع 12</span>
+          <span class="week-badge">مراجعة</span>
+        </div>
+        <div class="week-body">
+          <div class="week-title">مراجعة شاملة + خطة ما بعد الصيف</div>
+          <ul class="tasks">
+            <li><span class="tag tag-theory">قراءة</span> كود الحريق السعودي (ملخص)</li>
+            <li><span class="tag tag-project">تطبيق</span> مراجعة جميع المشاريع وتحسينها</li>
+            <li><span class="tag tag-design">تصميم</span> نشر البورتفوليو على Behance</li>
+            <li><span class="tag tag-project">✓ إنجاز</span> إنهاء خطة الصيف 🎉</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Daily routine -->
+  <div class="daily">
+    <div class="section-title">الروتين اليومي المقترح</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">9:00 ص</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-label">دراسة البرنامج الأسبوعي</div>
+          <div class="tl-desc">ساعتان — تعلم وتطبيق مباشر على البرنامج</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00 ص</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-label">تطبيق عملي — مشروع الأسبوع</div>
+          <div class="tl-desc">ساعة — تطبيق ما تعلمته على مشروع حقيقي</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">4:00 م</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-label">رسم يدوي سريع</div>
+          <div class="tl-desc">15 دقيقة — Sketch يومي لأي فكرة أو مبنى</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">8:00 م</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-label">قراءة ومشاهدة</div>
+          <div class="tl-desc">30 دقيقة — Neufert أو كود أو تحليل مشروع معماري</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHANNELS SECTION ===== -->
+  <div class="channels-section">
+    <div class="section-title" style="margin-bottom:24px;">قنوات يوتيوب لكل برنامج</div>
+
+    <div class="channels-grid">
+
+      <!-- SketchUp -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">📐</span>
+          <span class="ch-program">SketchUp</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">SketchUp (Official)</div>
+              <div class="ch-desc">القناة الرسمية — كل شيء من الصفر للمتقدم</div>
+              <span class="ch-link">youtube.com/@SketchUp</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">TheSketchUpEssentials</div>
+              <div class="ch-desc">شرح مبسط ومنظم — ممتاز للمبتدئين</div>
+              <span class="ch-link">youtube.com/@TheSketchUpEssentials</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">مهندس كريم عبدالعزيز</div>
+              <div class="ch-desc">SketchUp + Vray بالعربي — سلسلة كاملة</div>
+            </div>
+            <span class="ch-lang lang-ar">AR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revit -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">🏗️</span>
+          <span class="ch-program">Revit & BIM</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Balkan Architect</div>
+              <div class="ch-desc">الأفضل للمبتدئين — شرح منطقي ومتسلسل جداً</div>
+              <span class="ch-link">youtube.com/@BalkanArchitect</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Eng. Hossam Saleh</div>
+              <div class="ch-desc">كورسات Revit وBIM كاملة بالعربي</div>
+            </div>
+            <span class="ch-lang lang-ar">AR</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">المهندس أحمد سامي</div>
+              <div class="ch-desc">شرح Revit بالعربي خطوة بخطوة</div>
+            </div>
+            <span class="ch-lang lang-ar">AR</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Autodesk Building Solutions</div>
+              <div class="ch-desc">القناة الرسمية من الشركة</div>
+              <span class="ch-link">youtube.com/@AutodeskBuildingSolutions</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lumion / Enscape -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">✨</span>
+          <span class="ch-program">Lumion & Enscape</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Lumion Official</div>
+              <div class="ch-desc">تيوتوريالات رسمية — كل إصدار جديد</div>
+              <span class="ch-link">youtube.com/@lumion3d</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Enscape</div>
+              <div class="ch-desc">الرسمية لـ Enscape — render فوري</div>
+              <span class="ch-link">youtube.com/@enscape3d</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Architecture Inspirations</div>
+              <div class="ch-desc">مشاريع احترافية بـ Lumion — مستوى عالي</div>
+              <span class="ch-link">youtube.com/@ArchitectureInspirations</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photoshop -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">🎨</span>
+          <span class="ch-program">Photoshop</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Phlearn</div>
+              <div class="ch-desc">الأفضل عالمياً للفوتوشوب — محتوى غني جداً</div>
+              <span class="ch-link">youtube.com/@phlearn</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">PiXimperfect</div>
+              <div class="ch-desc">تقنيات احترافية — مونتاج وتعديل</div>
+              <span class="ch-link">youtube.com/@PiXimperfect</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">أكاديمية حسوب</div>
+              <div class="ch-desc">كورسات كاملة بالعربي — منظمة ومجانية</div>
+              <span class="ch-link">academy.hsoub.com</span>
+            </div>
+            <span class="ch-lang lang-ar">AR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- InDesign / Illustrator -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">📄</span>
+          <span class="ch-program">InDesign & Illustrator</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Dansky</div>
+              <div class="ch-desc">InDesign ممتاز — تصميم مطبوعات ولوحات</div>
+              <span class="ch-link">youtube.com/@Dansky</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Yes I'm a Designer</div>
+              <div class="ch-desc">Illustrator للمبتدئين — سريع وواضح</div>
+              <span class="ch-link">youtube.com/@YesImADesigner</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Arabic Adobe</div>
+              <div class="ch-desc">شرح Adobe بالعربي — فوتوشوب وإليستريتور</div>
+            </div>
+            <span class="ch-lang lang-ar">AR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Thinking -->
+      <div class="ch-card">
+        <div class="ch-head">
+          <span class="ch-icon">🏛️</span>
+          <span class="ch-program">التفكير المعماري</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">30X40 Design Workshop</div>
+              <div class="ch-desc">الأفضل للتفكير المعماري الحقيقي — لا تفوته</div>
+              <span class="ch-link">youtube.com/@30x40</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">MADE by Mistakes</div>
+              <div class="ch-desc">رسم وإبداع معماري — مميز جداً</div>
+              <span class="ch-link">youtube.com/@MADEbyMistakes</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Dezeen</div>
+              <div class="ch-desc">أفضل المشاريع العالمية — مصدر إلهام يومي</div>
+              <span class="ch-link">youtube.com/@dezeen</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+          <div class="ch-item">
+            <div class="ch-info">
+              <div class="ch-name">Marc Torra</div>
+              <div class="ch-desc">سكتش معماري يدوي — تقنيات رائعة</div>
+              <span class="ch-link">youtube.com/@marctorra</span>
+            </div>
+            <span class="ch-lang lang-en">EN</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== BOOKS & REFERENCES SECTION ===== -->
+  <div class="refs-section">
+    <div class="section-title" style="margin-bottom:16px;">الكتب والكودات والمراجع</div>
+
+    <div class="refs-intro">
+      ⚠️ <strong style="color:var(--accent1);">تنبيه مهم:</strong> الكودات البريطانية الرسمية (BS) مدفوعة ولا تتوفر قانونياً مجاناً. المذكورة هنا هي بدائلها الممتازة المتاحة مجاناً، وتغطي نفس المبادئ. اضغط على أي مرجع لتفاصيله وأماكن تحميله.
+    </div>
+
+    <div class="book-grid">
+
+      <!-- Neufert -->
+      <div class="book-card" id="book-1">
+        <div class="book-header" onclick="toggleBook('book-1')">
+          <div class="book-num">01</div>
+          <div class="book-title-wrap">
+            <div class="book-title">Neufert — Architects' Data</div>
+            <div class="book-subtitle">المرجع الذهبي للأبعاد المعمارية — ابدأ بهذا قبل أي شيء</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">⭐ أولوية قصوى</span>
+            <span class="book-badge badge-type">مقاسات ومعايير</span>
+            <span class="book-badge badge-lang">إنجليزي / عربي</span>
+            <span class="book-badge badge-free">مجاني</span>
+          </div>
+          <div class="book-desc">
+            الكتاب الأهم في مسيرتك كمعماري. يحتوي على أبعاد كل شيء تخيله — غرف، أبواب، نوافذ، مراحيض، مطابخ، مواقف سيارات، ملاعب، مستشفيات وأكثر. ستحتاجه في كل مشروع طوال حياتك المهنية. النسخة الرابعة عشرة هي الأحدث.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">archive.org — ابحث: "Neufert Architects Data"</div>
+                <div class="where-note">مجاني وقانوني — النسخة الإنجليزية كاملة</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">academia.edu — ابحث: "نيفرت عربي"</div>
+                <div class="where-note">النسخة المترجمة للعربي — متوفرة أحياناً</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">eng-hs.com</div>
+                <div class="where-note">مكتبة هندسية عربية — فيها نسخ عربية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time-Saver Standards -->
+      <div class="book-card" id="book-2">
+        <div class="book-header" onclick="toggleBook('book-2')">
+          <div class="book-num">02</div>
+          <div class="book-title-wrap">
+            <div class="book-title">Time-Saver Standards for Architectural Design</div>
+            <div class="book-subtitle">المرجع الأمريكي الشامل للبرمجة المعمارية</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">⭐ مهم جداً</span>
+            <span class="book-badge badge-type">برمجة وتصميم</span>
+            <span class="book-badge badge-lang">إنجليزي</span>
+            <span class="book-badge badge-free">مجاني</span>
+          </div>
+          <div class="book-desc">
+            يكمل Neufert من الجانب الأمريكي — يغطي أنواع المباني المختلفة، المتطلبات البرامجية، والمعايير التصميمية. مفيد جداً في مرحلة التصميم المفاهيمي وتحديد متطلبات المشروع.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">archive.org — ابحث: "Time-Saver Standards Architectural Design"</div>
+                <div class="where-note">متوفر مجاناً — نسخة PDF كاملة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كود البناء السعودي -->
+      <div class="book-card" id="book-3">
+        <div class="book-header" onclick="toggleBook('book-3')">
+          <div class="book-num">03</div>
+          <div class="book-title-wrap">
+            <div class="book-title">كود البناء السعودي — SBC</div>
+            <div class="book-subtitle">بديل ممتاز عن BS — مجاني كامل بالعربي</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">⭐ أولوية عالية</span>
+            <span class="book-badge badge-type">كود بناء</span>
+            <span class="book-badge badge-lang">عربي</span>
+            <span class="book-badge badge-free">مجاني رسمي</span>
+          </div>
+          <div class="book-desc">
+            بديل عملي وشامل عن الكود البريطاني BS. مستوحى من IBC الأمريكي مع تكييف للبيئة العربية. يغطي: الإنشاء، الحريق، السباكة، الكهرباء، إمكانية الوصول وغيرها. الأفضل لأنه بالعربي ومجاني وموثوق.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">momah.gov.sa</div>
+                <div class="where-note">الموقع الرسمي لوزارة الشؤون البلدية السعودية — مجاني كامل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADA Standards -->
+      <div class="book-card" id="book-4">
+        <div class="book-header" onclick="toggleBook('book-4')">
+          <div class="book-num">04</div>
+          <div class="book-title-wrap">
+            <div class="book-title">ADA Standards for Accessible Design</div>
+            <div class="book-subtitle">بديل عن BS 8300 — معايير إمكانية الوصول لذوي الاحتياجات</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">مهم</span>
+            <span class="book-badge badge-type">إمكانية الوصول</span>
+            <span class="book-badge badge-lang">إنجليزي</span>
+            <span class="book-badge badge-free">مجاني رسمي</span>
+          </div>
+          <div class="book-desc">
+            المعيار الأمريكي لتصميم الفراغات المناسبة لذوي الإعاقات الحركية والحسية. يغطي أبعاد الممرات، الحمامات، المصاعد، المنحدرات، ومداخل المباني. أساسي في أي مشروع عام أو سكني.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">ada.gov/law-and-regs/design-standards</div>
+                <div class="where-note">الموقع الرسمي الأمريكي — HTML وPDF مجانياً</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIBA Plan of Work -->
+      <div class="book-card" id="book-5">
+        <div class="book-header" onclick="toggleBook('book-5')">
+          <div class="book-num">05</div>
+          <div class="book-title-wrap">
+            <div class="book-title">RIBA Plan of Work 2020</div>
+            <div class="book-subtitle">مراحل المشروع المعماري كما يُطبق مهنياً</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">مهم مهنياً</span>
+            <span class="book-badge badge-type">إدارة مشاريع</span>
+            <span class="book-badge badge-lang">إنجليزي</span>
+            <span class="book-badge badge-free">ملخص مجاني</span>
+          </div>
+          <div class="book-desc">
+            يشرح المراحل الثماني لأي مشروع معماري من الفكرة للتسليم. سيساعدك على فهم كيف تسير المشاريع في مكاتب الهندسة الحقيقية، وماذا يُتوقع منك في كل مرحلة.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">ribaplanofwork.com</div>
+                <div class="where-note">الملخص التفاعلي مجاني على الموقع الرسمي</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">architecture.com</div>
+                <div class="where-note">موقع RIBA الرئيسي — موارد إضافية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Francis Ching -->
+      <div class="book-card" id="book-6">
+        <div class="book-header" onclick="toggleBook('book-6')">
+          <div class="book-num">06</div>
+          <div class="book-title-wrap">
+            <div class="book-title">Architecture: Form, Space & Order — Francis Ching</div>
+            <div class="book-subtitle">النظرية المعمارية بالرسم — كلاسيكي لا غنى عنه</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">⭐ أساسي</span>
+            <span class="book-badge badge-type">نظرية عمارة</span>
+            <span class="book-badge badge-lang">إنجليزي</span>
+            <span class="book-badge badge-free">مجاني</span>
+          </div>
+          <div class="book-desc">
+            يشرح أسس التصميم المعماري — الشكل، الفراغ، الترتيب، التناسب — كلها بالرسم اليدوي الجميل. كتاب بصري بامتياز، مناسب لكل مراحل الدراسة. سيغير طريقة تفكيرك في التصميم.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">archive.org — ابحث: "Francis Ching Form Space Order"</div>
+                <div class="where-note">متوفر مجاناً للاستعارة الرقمية</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">academia.edu</div>
+                <div class="where-note">فصول منه متوفرة بالبحث</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كود الحريق -->
+      <div class="book-card" id="book-7">
+        <div class="book-header" onclick="toggleBook('book-7')">
+          <div class="book-num">07</div>
+          <div class="book-title-wrap">
+            <div class="book-title">كود الحريق السعودي — SBC 801</div>
+            <div class="book-subtitle">بديل عن BS 9999 — الحماية من الحريق والإخلاء</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-priority">مهم جداً</span>
+            <span class="book-badge badge-type">سلامة وحريق</span>
+            <span class="book-badge badge-lang">عربي</span>
+            <span class="book-badge badge-free">مجاني رسمي</span>
+          </div>
+          <div class="book-desc">
+            يحدد متطلبات السلامة من الحريق في المباني — عدد مخارج الطوارئ، أبعادها، مسافات الإخلاء، أنواع الأبواب المقاومة للحريق، أنظمة الإنذار. معرفته ضرورية في أي مشروع عام أو سكني.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">أماكن التحميل</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">momah.gov.sa — قسم كود البناء SBC 801</div>
+                <div class="where-note">ضمن كود البناء السعودي — مجاني رسمي</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- مواقع إضافية -->
+      <div class="book-card" id="book-8">
+        <div class="book-header" onclick="toggleBook('book-8')">
+          <div class="book-num">08</div>
+          <div class="book-title-wrap">
+            <div class="book-title">مواقع مكتبات ومراجع إضافية</div>
+            <div class="book-subtitle">مصادر موثوقة للبحث عن أي مرجع هندسي</div>
+          </div>
+          <div class="book-toggle">⌄</div>
+        </div>
+        <div class="book-body">
+          <div class="book-meta">
+            <span class="book-badge badge-type">مكتبات رقمية</span>
+            <span class="book-badge badge-free">معظمها مجاني</span>
+          </div>
+          <div class="book-desc">
+            مواقع يمكنك الرجوع إليها للبحث عن أي كتاب أو مرجع معماري لم يُذكر هنا.
+          </div>
+          <div class="book-where">
+            <div class="book-where-title">قائمة المواقع</div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">archive.org</div>
+                <div class="where-note">الأشمل — ملايين الكتب مجاناً وقانونياً</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">academia.edu</div>
+                <div class="where-note">أبحاث ومراجع أكاديمية — سجّل ببريدك الجامعي</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">researchgate.net</div>
+                <div class="where-note">أبحاث علمية ومراجع هندسية</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">eng-hs.com</div>
+                <div class="where-note">مكتبة هندسية عربية — كتب PDF بالعربي</div>
+              </div>
+            </div>
+            <div class="where-item">
+              <div class="where-dot"></div>
+              <div>
+                <div class="where-url">4shared.com / mediafire.com</div>
+                <div class="where-note">ابحث باسم الكتاب + PDF — يوجد كثير منها</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tip -->
+  <div class="tip">
+    <div class="tip-icon">💡</div>
+    <div class="tip-text">
+      <h3>اضغط على أي مهمة لتحديد اكتمالها — تُحفظ تلقائياً</h3>
+      <p>الجدول يحفظ تقدمك تلقائياً في المتصفح — في كل مرة تفتح الملف ستجد نفس المهام المكتملة. الأهم من الجدول هو الاستمرارية — حتى لو أخطأت أسبوعاً لا تتوقف، عود ثم أكمل. الصيف الواحد مع تطبيق حقيقي يعادل سنة كاملة من الكورسات فقط.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'arch-summer-plan-done';
+
+  // Give every task a unique ID based on its text content
+  document.querySelectorAll('.tasks li').forEach((li, index) => {
+    const id = 'task-' + index;
+    li.dataset.id = id;
+  });
+
+  // Load saved state
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  document.querySelectorAll('.tasks li').forEach(li => {
+    if (saved[li.dataset.id]) li.classList.add('done');
+  });
+
+  // Save on click
+  document.querySelectorAll('.tasks li').forEach(li => {
+    li.addEventListener('click', () => {
+      li.classList.toggle('done');
+      const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      current[li.dataset.id] = li.classList.contains('done');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+    });
+  });
+
+  // Toggle book accordion
+  function toggleBook(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
